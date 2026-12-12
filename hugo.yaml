@@ -1,0 +1,81 @@
+baseURL: https://juyeon120.github.io/
+locale: ko-kr
+defaultContentLanguage: ko
+title: juyeon120
+theme: PaperMod
+
+enableRobotsTXT: true
+buildDrafts: false
+buildFuture: false
+
+pagination:
+  pagerSize: 10
+
+# 글 주소: content/posts/파일이름.md -> /posts/파일이름/
+# 파일 이름을 영어로 지으면 주소가 깔끔하다. 한 번 발행한 글의 파일 이름은 바꾸지 않는다.
+permalinks:
+  page:
+    posts: /posts/:contentbasename/
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON # 검색용
+
+params:
+  env: production
+  author: juyeon120
+  description: juyeon120의 기술 블로그
+  DateFormat: "2006-01-02"
+  defaultTheme: auto
+
+  ShowReadingTime: true
+  ShowToc: true
+  TocOpen: false
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowPostNavLinks: true
+  ShowShareButtons: false
+
+  homeInfoParams:
+    Title: juyeon120
+    Content: 공부한 것을 기록합니다.
+
+  socialIcons:
+    - name: github
+      url: https://github.com/juyeon120
+
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 0
+    keys: ["title", "permalink", "summary", "content"]
+
+menu:
+  main:
+    - identifier: posts
+      name: 글
+      url: /posts/
+      weight: 10
+    - identifier: tags
+      name: 태그
+      url: /tags/
+      weight: 20
+    - identifier: archives
+      name: 아카이브
+      url: /archives/
+      weight: 30
+    - identifier: search
+      name: 검색
+      url: /search/
+      weight: 40
+
+markup:
+  highlight:
+    noClasses: false
+    codeFences: true
+    guessSyntax: false
